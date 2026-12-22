@@ -49,7 +49,7 @@ Start with the steps below:
 2. Create a folder named `static`
 3. Create an `index.html` file within `static`
 
-![Gif showing how to create a folder](https://hc-cdn.hel1.your-objectstorage.com/s/v3/cc8dfbb2ecd2be11_adobe_express_-_screen_recording_2025-12-14_at_23.19.28.gif)
+![Gif showing how to create a folder](https://cdn.hackclub.com/019c256a-e8d7-7af0-8934-3e0cd58468b8/adobe_express_-_screen_recording_2025-12-14_at_23.19.28.gif)
 
 What we are going to do first is to:
 1. Create a basic structure.
@@ -99,11 +99,11 @@ Now, you may want to take a look on your website. In order to do this, you'll wa
 
 Next, click the button in the bottom right that says "Go Live"!
 
-![Image of the bottom right with a red arrow pointing to a Go Live button](https://hc-cdn.hel1.your-objectstorage.com/s/v3/b0b41dbcb706e090_image.png)
+![Image of the bottom right with a red arrow pointing to a Go Live button](https://cdn.hackclub.com/019c256a-e817-7c25-a0bb-6a48d6a665b2/image.png)
 
 Don't worry if you're redirected to a page like the page below. Click "static" to get to your webpage! If you're not automatically redirected, navigate to http://127.0.0.1:5500 in your browser.
 
-![Image of a red arrow pointing to a icon of a folder and the word static to the right of it](https://hc-cdn.hel1.your-objectstorage.com/s/v3/5a4d09f68e7c45da_screenshot_2025-12-14_at_23.35.29.png)
+![Image of a red arrow pointing to a icon of a folder and the word static to the right of it](https://cdn.hackclub.com/019c256b-9e82-729c-b8cc-bf2a7c9460b2/screenshot_2025-12-14_at_23.35.29.png)
 
 ![Image of the website](https://hc-cdn.hel1.your-objectstorage.com/s/v3/8fe20a12dfd51eec_screenshot_2025-12-14_at_23.39.44.png)
 
@@ -253,7 +253,7 @@ form.addEventListener("submit", (event) => {
 
 Try submitting a gift and your website should look like this!
 
-![Image of the website at checkpoint 2](https://hc-cdn.hel1.your-objectstorage.com/s/v3/d34f5cae0c7bd160_screenshot_2025-12-15_at_23.20.50.png)
+![Image of the website at checkpoint 2](https://cdn.hackclub.com/019c256a-3d4b-7985-8cdd-b226859f312f/screenshot_2025-12-15_at_23.20.50.png)
 
 Okay, everything *mostly* works, but it doesn't look great. let's style this a little bit using CSS (or Cascading Style Sheets). It lets us change how our website looks!
 
@@ -797,7 +797,7 @@ First, go into settings, then type "gunicorn main:app --bind 0.0.0.0:$PORT" unde
 
 Next, when it tells you it is done deploying, click on the box inside of your project, go to settings, and click "Generate Domain" under networking. If you're having trouble, a video below shows you how to do this! This is the same section in which you will be able to set the start command.
 
-![Video demonstrating the process to deploy on Railway](https://hc-cdn.hel1.your-objectstorage.com/s/v3/bc78994383b47f18_adobe_express_-_b00184244f371099_screen_recording_2025-12-16_at_01.06.47.gif)
+![Video demonstrating the process to deploy on Railway](https://cdn.hackclub.com/019c256a-3be2-7d1a-a8f6-81109ad0479e/adobe_express_-_b00184244f371099_screen_recording_2025-12-16_at_01.06.47.gif)
 
 Congratulations! You may now submit [here](https://forms.hackclub.com/haxmas-day-5)! Your playable URL should be the domain that Railway just deployed for you.
 

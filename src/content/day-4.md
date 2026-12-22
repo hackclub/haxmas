@@ -1,6 +1,6 @@
 # Build Your Own Christmas API 🎄
 
-![Meme](https://hc-cdn.hel1.your-objectstorage.com/s/v3/e7b2ae69ca0c6140_image.png)
+![Meme](https://cdn.hackclub.com/019c256a-0906-7f22-adae-d53361ea95c0/image.png)
 
 *Don't worry, we're building something WAY simpler than a machine learning CRM!*
 
@@ -142,7 +142,7 @@ my.db
 
 **🛑 STOP & THINK!**
 
-![Table](https://hc-cdn.hel1.your-objectstorage.com/s/v3/26bb1fa6e4995708_cleanshot_2025-12-27_at_22.19.29.png)
+![Table](https://cdn.hackclub.com/019c256a-2223-7853-9e3b-5bbcbdfd0204/cleanshot_2025-12-27_at_22.19.29.png)
 
 This is where you decide what your app is about.
 Think of schema as the database’s "types":
