@@ -74,7 +74,7 @@
 			username: 'Astra',
 			url: 'https://astracelestine.nekoweb.org/',
 			desc: 'Day 7',
-			pfp: 'https://cdn.hackclub.com/019c2576-3ee9-795a-9200-fb7be3af1162/e09v59wqy1e-u089924lmk8-781361d188a9-512.png'
+			pfp: '/images/b709a840207ec0c0_e09v59wqy1e-u089924lmk8-781361d188a9-512.avif'
 		},
 		{
 			username: 'Aditya',

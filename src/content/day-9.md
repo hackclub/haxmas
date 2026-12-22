@@ -130,7 +130,7 @@ Note: If you named your venv differently, you may need to run this to activate y
 
 Here's what your app should look like:
 
-![Image of app](https://cdn.hackclub.com/019c2569-b83a-7070-abab-ea216fdbf180/screenshot_2025-12-20_at_23.22.06.png)
+![Image of app](/images/c83e3c275d0f57c5_screenshot_2025-12-20_at_23.22.06.avif)
 
 To quit, use `ctrl + q` instead of `ctrl + c`!
 
@@ -188,7 +188,7 @@ You may be noticing similarities to web development. That is because Textual is 
 
 Okay, now try running your app again!
 
-![Image of our app!](https://cdn.hackclub.com/019c2569-b7b5-76fa-9b10-4e2826b44e54/screenshot_2025-12-20_at_23.42.31.png)
+![Image of our app!](/images/ef8837be37a92767_screenshot_2025-12-20_at_23.42.31.avif)
 
 Okay, starting to look better. Now, we have some sort of calendar! But, it's not great either, since we lack styling. Here's where TCSS comes in!
 
@@ -224,7 +224,7 @@ Next, on our Button selector, we make it take up all available space! Finally, w
 
 Let's try running our app again now!
 
-![Image of a much better looking grid!](https://cdn.hackclub.com/019c2569-b697-78f6-83da-1e44375a70ca/screenshot_2025-12-20_at_23.53.34.png)
+![Image of a much better looking grid!](/images/e19940be2ca83b4c_screenshot_2025-12-20_at_23.53.34.avif)
 
 Hey, that looks better now, and our calendar actually reacts to us opening stuff! If your app isn't working or your CSS is broken, take a look at checkpoint 1.
 
@@ -346,7 +346,7 @@ Here's what we've changed:
 
 Now, let's run our app again and test our code!
 
-![App blocking opening day 10](https://cdn.hackclub.com/019c2569-b28c-720a-b05a-5758c46fdffc/screenshot_2025-12-21_at_00.32.48.png)
+![App blocking opening day 10](/images/a7d680debadae539_screenshot_2025-12-21_at_00.32.48.avif)
 
 Look at that, it actually prevents us from opening any day! You can set your START_DATE to anything. Note that here is the format that the function expects:
 

@@ -6,7 +6,7 @@ Hi there! I'm @David (pixelglide), and in this guide, you'll learn how to use On
 
 
 
-<img src="https://cdn.hackclub.com/019c256b-1ec7-7800-8b90-11bcffb1b135/pxl_20251213_230631131.mp_2.jpg" title="" alt="" width="466">
+<img src="/images/4e1d3d2537166050_pxl_20251213_230631131.mp_2.avif" title="" alt="" width="466">
 
 
 

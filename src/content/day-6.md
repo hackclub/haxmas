@@ -12,7 +12,7 @@ This will take ~2 hours.
 
 **Prize: Your ruler printed and mailed to you + 2 snowflakes**
 
-<img src="https://cdn.hackclub.com/019c2575-7bfb-7beb-bfe0-a532f76dcbd9/527321254-671ef482-5fce-4c28-94b9-5f2684285427.jpg" alt="image" />
+<img src="/images/d0917dbd29c0218a_527321254-671ef482-5fce-4c28-94b9-5f2684285427.avif" alt="image" />
 
 ---
 **Note for CAD nerds:**
@@ -185,8 +185,8 @@ now we are going to use a pattern to make the pattern continue down the ruler!
 
 we are trying to pattern the cut we made, which is a feature
 so we need to change from bodies to feature
-<img src="https://cdn.hackclub.com/019c2576-15d1-715f-809d-3939b68d8673/527764991-00b7c656-4b8e-4206-8592-651d153c355a.png" alt="image">
-<img src="https://cdn.hackclub.com/019c2576-180b-7b1c-96f1-c628ecdb3eaa/527764533-1b68468f-8836-42f8-9914-62ff2d45e4fa.png" alt="image">
+<img src="/images/a82e4a1bbe391615_527764991-00b7c656-4b8e-4206-8592-651d153c355a.avif" alt="image">
+<img src="/images/d64f6fc0837d6ed5_527764533-1b68468f-8836-42f8-9914-62ff2d45e4fa.webp" alt="image">
 
 
 now we need to select the feature
@@ -195,28 +195,28 @@ to do this we can either
 try hover over the indent and hope it works
 or 
 we can click the extrude feature we made in the timeline (I prefer this method)
-<img src="https://cdn.hackclub.com/019c2576-137f-77c2-a216-f7e10fef6435/527766526-037ade76-efbc-466e-9bb7-172ae4d22c0a.png" alt="image">
+<img src="/images/2cb8a7ede3ffb941_527766526-037ade76-efbc-466e-9bb7-172ae4d22c0a.webp" alt="image">
 
 next we next to pick the "axis" this is just the direction that fusion makes the pattern in
 we can just pick the long edge of the ruler
-<img src="https://cdn.hackclub.com/019c2576-144e-7c08-89a0-8f544b228a3c/527765713-071a856e-ee26-43be-a03d-2377b2be61c3.png" alt="image">
+<img src="/images/4370005f23eafaaa_527765713-071a856e-ee26-43be-a03d-2377b2be61c3.avif" alt="image">
 
 
 now we also want to change the mode from extent to spacing
 and set the distance to how often we want the markings
 i want them to be 5mm apart so i put 5mm in
 
-<img src="https://cdn.hackclub.com/019c2576-137f-77c2-a216-f7e10fef6435/527766526-037ade76-efbc-466e-9bb7-172ae4d22c0a.png" alt="image">
-<img src="https://cdn.hackclub.com/019c2576-1258-7686-a291-20e2520548da/527774386-c13902ce-cb05-46e2-b15f-4f1a356d5f94.png" alt="image">
+<img src="/images/2cb8a7ede3ffb941_527766526-037ade76-efbc-466e-9bb7-172ae4d22c0a.webp" alt="image">
+<img src="/images/c4d4066edfb9c4d5_527774386-c13902ce-cb05-46e2-b15f-4f1a356d5f94.avif" alt="image">
 
 now we can see a preview
 
 we just need to increase the quantity, 
-<img src="https://cdn.hackclub.com/019c2576-0e65-778b-b73c-d6b6019dfdba/527775052-d26f7833-6e5c-4cb4-b8ef-adc377aaa356.png" alt="image">
+<img src="/images/329f1b37e9fc9906_527775052-d26f7833-6e5c-4cb4-b8ef-adc377aaa356.avif" alt="image">
 
 boop
 now we have the markings :yay:
-<img src="https://cdn.hackclub.com/019c2576-0e65-778b-b73c-d6b6019dfdba/527775052-d26f7833-6e5c-4cb4-b8ef-adc377aaa356.png" alt="image">
+<img src="/images/329f1b37e9fc9906_527775052-d26f7833-6e5c-4cb4-b8ef-adc377aaa356.avif" alt="image">
 
 
 ---
@@ -224,8 +224,8 @@ we can repeat that process for centimetre markings
 
 if you did simple rectangle marking like I did
 you could just extrude every other one deeper
-<img src="https://cdn.hackclub.com/019c2576-0f8c-7114-beb5-6a3684b60ad1/527776700-15e55195-83c3-4bdb-951a-1708519fbdb6.png" alt="image">
-<img src="https://cdn.hackclub.com/019c2576-0a02-7c24-9b9e-49b9ddf006da/527776953-fe09b1be-66d9-408e-815b-cbfd75a0fa7f.png" alt="image">
+<img src="/images/097b07f9704542ce_527776700-15e55195-83c3-4bdb-951a-1708519fbdb6.avif" alt="image">
+<img src="/images/3fe58958d0c70db3_527776953-fe09b1be-66d9-408e-815b-cbfd75a0fa7f.avif" alt="image">
 
 
 the other way would be repeating the process for the first markings, but you make them bigger / a different shape, and set the spacing to 
@@ -237,49 +237,49 @@ if you want numbers that is.
 you don’t need to add numbers, if you want the extra space for customising it the way you want feel free to leave them out.
 
 so first we are going to create a new sketch on the top of the ruler again
-<img src="https://cdn.hackclub.com/019c2576-09cf-7a0d-8de9-e249345961fc/527814032-f9d99d69-9cba-463d-a9a9-d7cff6baa036.png" alt="image">
+<img src="/images/75a8b825b032a79f_527814032-f9d99d69-9cba-463d-a9a9-d7cff6baa036.avif" alt="image">
 
 
 then we can use the line tool to draw out a box where we want our numbers to be (the number don’t need to fill up the box)
-<img src="https://cdn.hackclub.com/019c2575-c809-7088-880b-e952f8cf4242/527814832-1df2605f-69a6-4a8d-a71a-b9d40d3d42fc.png" alt="image">
+<img src="/images/c9fbeb76e7f12124_527814832-1df2605f-69a6-4a8d-a71a-b9d40d3d42fc.avif" alt="image">
 
 
 i made the lines into "construction" lines
 which just means that, you can snap onto them and use them to construct things. but they won’t affect which parts a filled in i think the term is "non-printing"
-<img src="https://cdn.hackclub.com/019c2575-c7ae-7c2b-8a73-36ab70045056/527815537-0ca73688-7e69-49ec-a535-37c202c3d93a.png" alt="image">
+<img src="/images/0c89cdc74975ed65_527815537-0ca73688-7e69-49ec-a535-37c202c3d93a.avif" alt="image">
 
 
 then we can use the pattern tool to put one above each marking where we want a text box
-<img src="https://cdn.hackclub.com/019c2575-c739-7ed9-bd67-cc401ed134aa/527816201-10d61704-4f76-4ad3-80ac-af1e3f820d41.png" alt="image">
+<img src="/images/f22f5dec2f0a3e2a_527816201-10d61704-4f76-4ad3-80ac-af1e3f820d41.avif" alt="image">
 
 you could draw them out by hand
 but i don’t think either of us fancy drawing out 15 boxes
 
 so, we select all the lines that we want in the pattern
-<img src="https://cdn.hackclub.com/019c2575-c597-716b-b67f-c8b866bbe883/527816359-3b18b435-ebf4-45cd-868e-d2e6b33a6a3a.png" alt="image">
+<img src="/images/a4962008afc1adcd_527816359-3b18b435-ebf4-45cd-868e-d2e6b33a6a3a.avif" alt="image">
 
 
 we pick a direction
-<img src="https://cdn.hackclub.com/019c2575-c540-7a55-977f-1002f65f7692/527816460-eededb1f-0a9a-4806-86bb-9b94cce26292.png" alt="image">
+<img src="/images/a0db0ef798daf364_527816460-eededb1f-0a9a-4806-86bb-9b94cce26292.avif" alt="image">
 
 
-<img src="https://cdn.hackclub.com/019c2575-c38b-74c5-b7bb-318e6b270728/527816647-47dad7ee-e273-470c-9ae7-af66df1d010b.png" alt="image">
-<img src="https://cdn.hackclub.com/019c2575-c303-7fad-ac54-c77362301949/527816729-ac894583-e52f-4d7f-9a69-c897bd7d207e.png" alt="image">
+<img src="/images/65bafa1903f83ab0_527816647-47dad7ee-e273-470c-9ae7-af66df1d010b.avif" alt="image">
+<img src="/images/be475d4406d0dfc8_527816729-ac894583-e52f-4d7f-9a69-c897bd7d207e.webp" alt="image">
 
 
 next we have to add the text
 
-<img src="https://cdn.hackclub.com/019c2575-c36a-77ea-86ab-4ad1610b0a44/527816854-a4d25416-321d-455c-ae96-6937ab312e77.png" alt="image">
+<img src="/images/d0a9f849c5586767_527816854-a4d25416-321d-455c-ae96-6937ab312e77.avif" alt="image">
 
 
 so now we have a box which we can click in two places to define the corners
-<img src="https://cdn.hackclub.com/019c2575-c0d9-7dcb-b846-6b13545499e0/527817186-a2994e64-156e-4b38-bebb-49a936b1e528.png" alt="image">
+<img src="/images/3e9e607e3f6b3c2c_527817186-a2994e64-156e-4b38-bebb-49a936b1e528.avif" alt="image">
 
 
 I let it snap onto two opposite corners in the first box
 
 and I type 1 into the window on the right
-<img src="https://cdn.hackclub.com/019c2575-bff1-7879-a3d0-8b358b9f0346/527817441-b66f0a51-f40c-4293-9b73-5c9f96ae65d0.png" alt="image">
+<img src="/images/b30335a10ef140fd_527817441-b66f0a51-f40c-4293-9b73-5c9f96ae65d0.avif" alt="image">
 
 
 it’s also worth considering what size you make your font now
@@ -289,19 +289,19 @@ make sure you have space for that in the text boxes
 I also picked align centre for horizontal and vertical
 
 so, a font size like this will clearly overlap with the next letter
-<img src="https://cdn.hackclub.com/019c2575-b920-7561-b3d6-de0388f2cdcf/527817926-8d4f44bc-5fe5-463c-a50b-61d3e1e6d445.png" alt="image">
+<img src="/images/f8aa3b7b0c409fa9_527817926-8d4f44bc-5fe5-463c-a50b-61d3e1e6d445.avif" alt="image">
 
 
 but a font like this should be ok
-<img src="https://cdn.hackclub.com/019c2575-b6e2-7f7c-9a09-a3b5b5faf921/527818120-3998bce9-0040-415a-a900-07a7f586ebb4.png" alt="image">
+<img src="/images/4b2ebc755b02f55c_527818120-3998bce9-0040-415a-a900-07a7f586ebb4.avif" alt="image">
 
 
 a bit of clicking later you should have something like this
-<img src="https://cdn.hackclub.com/019c2575-b67b-76b4-bfd8-c11b30369aae/527818816-74c8e5c6-4c41-4ae4-bcb5-3a3c42065a05.png" alt="image">
+<img src="/images/2ea6550925066090_527818816-74c8e5c6-4c41-4ae4-bcb5-3a3c42065a05.avif" alt="image">
 
 
 ---
-<img src="https://cdn.hackclub.com/019c2575-b46f-77ea-ac6e-d4a177c5e51e/527783022-805cd3b0-71ed-42bc-9576-3bddbbc1f3ae.png" alt="image">
+<img src="/images/b303602093cce918_527783022-805cd3b0-71ed-42bc-9576-3bddbbc1f3ae.avif" alt="image">
 
 
 hopefully you are at a point that looks something like this!
@@ -346,21 +346,21 @@ and if you’re struggling to do something, give it a google search, there are p
 
 
 example of different shaped tick pattern
-<img src="https://cdn.hackclub.com/019c2575-b29c-7601-b619-0a60bd0902e8/527880615-5d105ce4-b3ec-4c26-b8eb-e56b8297891e.png" alt="image">
+<img src="/images/f080a87a51cc5334_527880615-5d105ce4-b3ec-4c26-b8eb-e56b8297891e.avif" alt="image">
 
 
 neocat ruler, example of being able to add art
 fusion has an import SVG function that helps with this 
-<img src="https://cdn.hackclub.com/019c2575-b280-7afc-8edc-4df7ce6d621b/527880667-a582d9d7-d8c7-4ab7-9c2a-7a1081d23b07.png" alt="image">
+<img src="/images/52102b5ecebfc435_527880667-a582d9d7-d8c7-4ab7-9c2a-7a1081d23b07.avif" alt="image">
 
 
 example of some things you could do to the edge of the ruler
-<img src="https://cdn.hackclub.com/019c2575-ae32-73ee-9fef-13fc60d89fee/527880862-6a6183d3-eff7-490d-8be8-0ceab97dde98.png" alt="image">
+<img src="/images/fb315b6484042851_527880862-6a6183d3-eff7-490d-8be8-0ceab97dde98.avif" alt="image">
 
 
 a cool wavy pattern in the ruler
 i just clicked around with "split point spline" in the sketch to make it, looking forward to the cool things you guys come up with!
-<img src="https://cdn.hackclub.com/019c2575-adcf-7762-b83a-256b685bdd9e/527880973-cb6e2c0d-ccba-42cf-b1f9-e4e7ac208e2d.png" alt="image">
+<img src="/images/3272f934c83b4ca0_527880973-cb6e2c0d-ccba-42cf-b1f9-e4e7ac208e2d.avif" alt="image">
 
 
 **Submit at https://forms.hackclub.com/haxmas-day-6**

@@ -104,11 +104,11 @@ To insert images, you would utilize the `<img>` tag. Unlike most HTML elements, 
 
 It's good practice to put images in their own directory for organization. Here's how my file tree looks!
 
-<img src="https://cdn.hackclub.com/019c2569-d9f4-75c7-9c38-9f7c979d0d34/screenshot_2025-12-19_at_21.21.20.png">
+<img src="/images/920e44b395755718_screenshot_2025-12-19_at_21.21.20.webp">
 
 Now if we try to open this and take a look...
 
-<img src="https://cdn.hackclub.com/019c2569-d965-762f-90d4-e92f59da3789/screenshot_2025-12-19_at_21.29.14.png">
+<img src="/images/9a9659fdeb5fce24_screenshot_2025-12-19_at_21.29.14.avif">
 
 ... It looks terrible. All the things we want *exists*, but none of it looks good and nothing's in the place we want it to be. That brings us to our next section...
 
@@ -186,7 +186,7 @@ Since the `body` tag encompasses the entire visible page, anything you put in th
 
 `text-align: center` puts the text at the center. This is applied to the `header` and `footer` divs!
 
-<img src="https://cdn.hackclub.com/019c2569-da06-7e5e-a39d-ae691970e056/screenshot_2025-12-19_at_22.31.00.png">
+<img src="/images/f58d6ed961c20805_screenshot_2025-12-19_at_22.31.00.webp">
 
 Now this is how it looks. Slightly better but still not good, no problem, we're gonna fix that in the next step...
 
@@ -421,7 +421,7 @@ body{
 
 And we're done!
 
-<img src="https://cdn.hackclub.com/019c2569-dad4-714f-bbcd-b2e6d83106cc/screenshot_2025-12-19_at_22.50.29.png">
+<img src="/images/ce4568bc020b052e_screenshot_2025-12-19_at_22.50.29.avif">
 
 ---
 

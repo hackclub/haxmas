@@ -117,7 +117,7 @@ export default function Home() {
 }
 ```
 
-![](https://cdn.hackclub.com/019c2570-ed45-7985-9757-17cfe973b291/image.png)
+![](/images/11de3d8a6f19baaf_image.avif)
 
 Remember when I said that there are 2 main parts of React: Hooks and Components? We're gonna use hooks now.
 
