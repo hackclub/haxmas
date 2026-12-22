@@ -1,95 +1,25 @@
 <script lang="ts">
-	import DOMPurify from 'dompurify';
-	import { marked } from 'marked';
-	import { markedHighlight } from 'marked-highlight';
-	import hljs from 'highlight.js';
-	import { onMount } from 'svelte';
-	import { CURRENT_DAY } from '../../../consts';
-
-	type PageProps = {
-		data: {
-			day: string;
-		};
-	};
+	import 'highlight.js/styles/github-dark.css';
+	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
-
-	let markdownContent = $state('');
-	let htmlContent = $state('');
-	let isClosed = $state(false);
-
-	function isDayClosed(day: number): boolean {
-		const openDateEST = new Date(`2025-12-${day + 12}T00:00:00-05:00`);
-		const closeDateEST = new Date(openDateEST.getTime() + 24 * 60 * 60 * 1000);
-		return new Date() > closeDateEST;
-	}
-
-	marked.use(
-		markedHighlight({
-			langPrefix: 'hljs language-',
-			highlight(code, lang) {
-				const language = hljs.getLanguage(lang) ? lang : 'plaintext';
-				return hljs.highlight(code, { language }).value;
-			}
-		})
-	);
-
-	onMount(async () => {
-		const day = parseInt(data.day, 10);
-		if (day < 1 || day > 12 || isNaN(day) || !Number.isInteger(day)) {
-			htmlContent = '<h1>Invalid day.</h1><p>Please select a day between 1 and 12.</p>';
-			return;
-		}
-		if (day > CURRENT_DAY && day != 4) {
-			htmlContent = `<h1>Day ${day} is not available yet.</h1><p>Please come back on December ${day + 12} to see the content!</p>`;
-			return;
-		}
-		const repo = day === 9 || day === 11 || day === 12 ? 'jeninh' : 'hackclub';
-		const res = await fetch(
-			`https://raw.githubusercontent.com/${repo}/hackmas-day-${day}/refs/heads/main/README.md`
-		);
-		if (res.ok) {
-			markdownContent = await res.text();
-			htmlContent = DOMPurify.sanitize(await marked(markdownContent));
-			isClosed = isDayClosed(day);
-		}
-	});
 </script>
 
 <svelte:head>
 	<title>Day {data.day} | Haxmas</title>
-	<link
-		rel="stylesheet"
-		href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
-	/>
 </svelte:head>
 
 <div class="day-wrapper">
 	<div class="container">
-		<a href="/" class="back-link">← Back to Home</a>
-
-		{#if isClosed}
-			<div class="closed-banner">Closed - This day is no longer accepting submissions</div>
-		{/if}
+		<a href="/" class="back-link">&larr; Back to Home</a>
 
 		<div class="markdown-content">
-			{@html htmlContent}
+			{@html data.html}
 		</div>
 	</div>
 </div>
 
 <style>
-	.closed-banner {
-		background-color: #ec3750;
-		color: #fff;
-		text-align: center;
-		padding: 1.5rem 2rem;
-		font-size: 1.5rem;
-		font-weight: bold;
-		border-radius: 12px;
-		margin-bottom: 1.5rem;
-	}
-
 	.day-wrapper {
 		min-height: 100vh;
 		background-color: #4285f4;

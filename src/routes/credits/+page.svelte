@@ -114,22 +114,6 @@
 			window.location.href = url;
 		}
 	}
-
-	function goBack() {
-		window.location.href = '/';
-	}
-
-	function comingSoon() {
-		alert('Coming very soon!');
-	}
-
-	function goToDays() {
-		window.location.href = '/submit';
-	}
-
-	function faq() {
-		window.location.href = '/faq';
-	}
 </script>
 
 <div class="container">

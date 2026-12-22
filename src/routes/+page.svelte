@@ -84,39 +84,6 @@
 			ribbonColor: 'hsla(10, 41%, 68%, 0.75)'
 		}
 	];
-
-	function goToDay(url: string) {
-		if (url === '#') {
-			alert('Coming soon! Check back later');
-		} else {
-			window.location.href = url;
-		}
-	}
-
-	function goBack() {
-		window.location.href = '/';
-	}
-
-	function comingSoon() {
-		alert('Coming very soon!');
-	}
-
-	function goToDays() {
-		window.location.href = '/submit';
-	}
-
-	function faq() {
-		window.location.href = '/faq';
-	}
-	function credits() {
-		window.location.href = '/credits';
-	}
-	function shop() {
-		window.location.href = '/shop';
-	}
-	function profile() {
-		window.location.href = '/profile';
-	}
 </script>
 
 <ChristmasAnimationNoPresents />
@@ -124,24 +91,29 @@
 <div class="container">
 	<h1>Haxmas</h1>
 
+	<div class="wrapped">
+		<p class="wrapped-title">Haxmas has wrapped up!</p>
+		<p>
+			From December 13 to 25, 2025, 392 Hack Clubbers signed in for 12 days of workshops made by the
+			Hack Club community. Every workshop is still here to build on your own. Find your next thing
+			to build at <a href="https://hackclub.com">hackclub.com</a>.
+		</p>
+	</div>
+
 	<div class="days-grid">
 		{#each days as day}
 			<Present
 				day={day.day}
 				boxColor={day.boxColor}
 				ribbonColor={day.ribbonColor}
-				onclick={() => goToDay(day.url)}
+				onclick={() => (window.location.href = day.url)}
 			/>
 		{/each}
 	</div>
 
 	<div class="button-container">
-		<Button onclick={goToDays}>Submit</Button>
-		<Button onclick={shop}>Shop</Button>
-		<Button onclick={faq}>FAQ</Button>
-		<Button onclick={credits}>Credits</Button>
-		<Button onclick={profile}>Profile</Button>
-		<Button href="/auth/logout">Log Out</Button>
+		<Button href="/faq">FAQ</Button>
+		<Button href="/credits">Credits</Button>
 	</div>
 </div>
 
@@ -172,6 +144,32 @@
 		flex-shrink: 0;
 	}
 
+	.wrapped {
+		max-width: 600px;
+		margin: 0 0 2.5rem;
+		padding: 1rem 1.5rem;
+		background: rgba(0, 0, 0, 0.25);
+		border: 2px solid rgba(255, 255, 255, 0.6);
+		border-radius: 12px;
+		color: #fff;
+		text-align: center;
+		flex-shrink: 0;
+	}
+
+	.wrapped p {
+		margin: 0.5rem 0;
+		line-height: 1.5;
+	}
+
+	.wrapped .wrapped-title {
+		font-size: 1.4rem;
+		font-weight: 500;
+	}
+
+	.wrapped a {
+		color: #fff;
+	}
+
 	.days-grid {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
@@ -183,18 +181,12 @@
 	}
 
 	.button-container {
-		position: fixed;
-		bottom: 5rem;
-		left: 50%;
-		transform: translateX(-50%);
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
 		gap: 0.5rem;
-		z-index: 200;
-		padding: 0 0.5rem;
-		max-width: 100%;
-		width: calc(100% - 1rem);
+		margin-top: 2rem;
+		flex-shrink: 0;
 	}
 
 	@media (max-width: 768px) {
@@ -214,16 +206,6 @@
 			gap: 1rem;
 			max-width: 350px;
 			justify-items: center;
-		}
-
-		.button-container {
-			bottom: 1.5rem;
-			left: 50%;
-			transform: translateX(-50%);
-			width: calc(100% - 1rem);
-			flex-wrap: nowrap;
-			padding: 0.5rem;
-			padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 		}
 	}
 
