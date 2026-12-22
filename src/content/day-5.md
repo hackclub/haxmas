@@ -105,7 +105,7 @@ Don't worry if you're redirected to a page like the page below. Click "static" t
 
 ![Image of a red arrow pointing to a icon of a folder and the word static to the right of it](https://cdn.hackclub.com/019c256b-9e82-729c-b8cc-bf2a7c9460b2/screenshot_2025-12-14_at_23.35.29.png)
 
-![Image of the website](https://hc-cdn.hel1.your-objectstorage.com/s/v3/8fe20a12dfd51eec_screenshot_2025-12-14_at_23.39.44.png)
+![Image of the website](/images/8fe20a12dfd51eec_screenshot_2025-12-14_at_23.39.44.png)
 
 Our website looks a bit bland. Let's add a form so that we can add gifts, make it look good, and add some interactivity!
 

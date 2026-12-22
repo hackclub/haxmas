@@ -31,18 +31,18 @@ Head over to [EasyEDA](https://easyeda.com/) and create an account if you havenâ
 
 After creating an account and logging into EasyEDA, go to [https://pro.easyeda.com/](https://pro.easyeda.com/) and click **Use Online**, or directly visit [https://pro.easyeda.com/editor](https://pro.easyeda.com/editor).
 
-![img](https://hc-cdn.hel1.your-objectstorage.com/s/v3/7422085c5002b520_image.png)
+![img](/images/7422085c5002b520_image.png)
 
 
 Next, go to `File -> New -> New Project`, name your project, and click **Save**.
 
-![img](https://hc-cdn.hel1.your-objectstorage.com/s/v3/7ed34913b70af7a1_image.png)
+![img](/images/7ed34913b70af7a1_image.png)
 
-![img](https://hc-cdn.hel1.your-objectstorage.com/s/v3/751c8699f76d2384_image.png)
+![img](/images/751c8699f76d2384_image.png)
 
 Once saved, your project will automatically open. On the left sidebar, youâ€™ll find both the schematic and PCB pages.
 
-![img](https://hc-cdn.hel1.your-objectstorage.com/s/v3/1919f6db92d32eb3_image.png)
+![img](/images/1919f6db92d32eb3_image.png)
 
 ---
 
