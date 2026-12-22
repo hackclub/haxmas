@@ -6,8 +6,5 @@ export default {
 		directory: './migrations',
 		tableName: 'knex_migrations'
 	},
-	pool: {
-		min: 2,
-		max: 10
-	}
+	pool: { min: 0, max: 2 }
 };

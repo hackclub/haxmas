@@ -1,7 +1,11 @@
 <script lang="ts">
 	import type { PageData } from './$types';
 
-	export let data: PageData;
+	interface Props {
+		data: PageData;
+	}
+
+	let { data }: Props = $props();
 
 	function goBack() {
 		window.location.href = '/';
@@ -25,11 +29,18 @@
 
 <div class="container">
 	<h1>Shop</h1>
-	<p class="snowflake-balance"><img src="https://icons.hackclub.com/api/icons/lightblue/freeze" alt="snowflake" class="snowflake-icon" /> {data.snowflakeCount} Snowflakes</p>
+	<p class="snowflake-balance">
+		<img
+			src="https://icons.hackclub.com/api/icons/lightblue/freeze"
+			alt="snowflake"
+			class="snowflake-icon"
+		/>
+		{data.snowflakeCount} Snowflakes
+	</p>
 
 	<div class="items-grid">
 		{#each data.items as item}
-			<div class="item-card" class:disabled={isSnowflakeCost(item.cost) && !canAfford(item.cost)}>
+			<div class={['item-card', { disabled: isSnowflakeCost(item.cost) && !canAfford(item.cost) }]}>
 				{#if item.image}
 					<img src={item.image} alt={item.name} class="item-image" />
 				{:else}
@@ -54,7 +65,7 @@
 		<p class="empty-message">No items available in the shop right now.</p>
 	{/if}
 
-	<button class="back-btn" on:click={goBack}>← Back</button>
+	<button class="back-btn" onclick={goBack}>← Back</button>
 </div>
 
 <style>
@@ -134,7 +145,9 @@
 		flex-direction: column;
 		align-items: center;
 		gap: 1rem;
-		transition: transform 0.2s, background 0.2s;
+		transition:
+			transform 0.2s,
+			background 0.2s;
 	}
 
 	.item-card:hover {

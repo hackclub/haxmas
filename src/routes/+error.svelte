@@ -15,7 +15,7 @@
 	<p>Page not found</p>
 
 	<div class="back-button">
-		<Button on:click={goBack}>Back to Home</Button>
+		<Button onclick={goBack}>Back to Home</Button>
 	</div>
 </div>
 

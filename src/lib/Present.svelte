@@ -1,20 +1,24 @@
 <script lang="ts">
-	import { createEventDispatcher } from 'svelte';
-
-	export let day: number;
-	export let boxColor: string = 'hsla(-150, 45%, 45%, 1)';
-	export let ribbonColor: string = 'hsla(30, 45%, 70%, 0.75)';
-	export let width: number = 80;
-	export let height: number = 60;
-
-	const dispatch = createEventDispatcher();
-
-	function handleClick() {
-		dispatch('click');
+	interface Props {
+		day: number;
+		boxColor?: string;
+		ribbonColor?: string;
+		width?: number;
+		height?: number;
+		onclick?: () => void;
 	}
+
+	let {
+		day,
+		boxColor = 'hsla(-150, 45%, 45%, 1)',
+		ribbonColor = 'hsla(30, 45%, 70%, 0.75)',
+		width = 80,
+		height = 60,
+		onclick
+	}: Props = $props();
 </script>
 
-<button class="present-button" on:click={handleClick}>
+<button class="present-button" {onclick}>
 	<svg viewBox="0 0 {width + 20} {height + 40}" class="present-svg">
 		<text
 			x={(width + 20) / 2}

@@ -1,9 +1,18 @@
 <script lang="ts">
-	export let href: string | undefined = undefined;
-	export let color: string = '#2196f3';
-	export let className: string = '';
+	import type { Snippet } from 'svelte';
 
-	let currentBg = color;
+	interface Props {
+		href?: string;
+		color?: string;
+		className?: string;
+		onclick?: () => void;
+		children?: Snippet;
+	}
+
+	let { href, color = '#2196f3', className = '', onclick, children }: Props = $props();
+
+	let hovered = $state(false);
+	let currentBg = $derived(hovered ? '#1976d2' : color);
 </script>
 
 {#if href}
@@ -11,25 +20,25 @@
 		<button
 			class="btn"
 			style="background-color: {currentBg};"
-			on:mouseover={() => (currentBg = '#1976d2')}
-			on:mouseout={() => (currentBg = color)}
-			on:focus={() => (currentBg = '#1976d2')}
-			on:blur={() => (currentBg = color)}
+			onmouseover={() => (hovered = true)}
+			onmouseout={() => (hovered = false)}
+			onfocus={() => (hovered = true)}
+			onblur={() => (hovered = false)}
 		>
-			<slot />
+			{@render children?.()}
 		</button>
 	</a>
 {:else}
 	<button
 		class="btn {className}"
 		style="background-color: {currentBg};"
-		on:click
-		on:mouseover={() => (currentBg = '#1976d2')}
-		on:mouseout={() => (currentBg = color)}
-		on:focus={() => (currentBg = '#1976d2')}
-		on:blur={() => (currentBg = color)}
+		{onclick}
+		onmouseover={() => (hovered = true)}
+		onmouseout={() => (hovered = false)}
+		onfocus={() => (hovered = true)}
+		onblur={() => (hovered = false)}
 	>
-		<slot />
+		{@render children?.()}
 	</button>
 {/if}
 

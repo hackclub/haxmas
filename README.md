@@ -1,6 +1,6 @@
 # Haxmas
 
-12 days. 12 workshops. Epic prizes. From December 13-25
+12 days. 12 workshops. Epic prizes. From December 13-25.
 
 ## Setup
 
@@ -11,43 +11,10 @@ bun run db:migrate
 bun run dev
 ```
 
-## Deploy to Vercel
+Before pushing, run `bun run lint`, `bun run format`, `bun run check` and `bun run knip`.
 
-The app uses Bun for package management and Vercel's SvelteKit adapter.
+## Deploy
 
-1. Install and authenticate the Vercel CLI, then link the repository to a project:
+Haxmas runs on Orchard in the `ysws` org, project `haxmas`, built from the `Dockerfile` on every push to `main`. The container runs pending knex migrations on boot (`server.js`), then starts the SvelteKit node server on port 3000. `/up` is the health check.
 
-   ```bash
-   bun install --frozen-lockfile
-   bun add --global vercel
-   vercel login
-   vercel link
-   ```
-
-2. Add every variable from `.env.example` to Vercel. Running the command without an
-   environment lets you select Production, Preview, and Development as needed:
-
-   ```bash
-   for name in DATABASE_URL HACKCLUB_CLIENT_ID HACKCLUB_CLIENT_SECRET HACKCLUB_REDIRECT_URI SESSION_SECRET AIRTABLE_API_KEY AIRTABLE_BASE_ID; do
-     vercel env add "$name"
-   done
-   ```
-
-   Set `HACKCLUB_REDIRECT_URI` to the deployed callback URL, for example
-   `https://haxmas.example.com/auth/callback`, and register the same URL with Hack Club OAuth.
-
-3. Apply the database migrations using the production environment:
-
-   ```bash
-   vercel env run --environment production -- bun run db:migrate
-   ```
-
-4. Build with Vercel's production settings, then deploy the exact prebuilt output:
-
-   ```bash
-   vercel pull --yes --environment production
-   vercel build --prod
-   vercel deploy --prebuilt --prod
-   ```
-
-For a preview deployment, use `vercel` instead of the commands in step 4.
+Every variable in `.env.example` must be set on the deployment. `HACKCLUB_REDIRECT_URI` is `https://haxmas.hackclub.com/auth/callback`, which is also registered with Hack Club OAuth.

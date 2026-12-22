@@ -75,7 +75,7 @@
 		viewBox="0 0 1920 1080"
 		class="svg"
 	>
-		<defs> </defs>
+		<defs></defs>
 		<path d="M0 0h1920v1080H0z" class="bg" />
 		<path d="M0 840h1920v240H0z" fill="#f0f7ff" />
 

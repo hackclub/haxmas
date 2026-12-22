@@ -205,7 +205,7 @@
 		viewBox="0 0 1920 1080"
 		class="svg"
 	>
-		<defs> </defs>
+		<defs></defs>
 		<path d="M0 0h1920v1080H0z" class="bg" />
 		<path d="M0 840h1920v240H0z" fill="#f0f7ff" />
 
@@ -946,8 +946,10 @@
 								text-anchor="middle"
 								fill={LABEL_COLOR}
 								font-size="24"
-								font-weight="bold">Day {present.day}</text
+								font-weight="bold"
 							>
+								Day {present.day}
+							</text>
 							<rect
 								x={present.x}
 								y={present.y}
@@ -976,8 +978,8 @@
 						class="present"
 						role="button"
 						tabindex="0"
-						on:click={(event) => handleLockedPresentClick(event, present.day)}
-						on:keydown={(event) => handleLockedPresentClick(event, present.day)}
+						onclick={(event) => handleLockedPresentClick(event, present.day)}
+						onkeydown={(event) => handleLockedPresentClick(event, present.day)}
 					>
 						<rect
 							x={present.x}
@@ -1009,8 +1011,6 @@
 
 <style>
 	@import url('https://fonts.googleapis.com/css?family=Luckiest+Guy');
-
-
 
 	#container {
 		width: 100vw;

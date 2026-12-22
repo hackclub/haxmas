@@ -30,7 +30,7 @@ export interface User {
 	updated_at: Date;
 }
 
-export interface Address {
+interface Address {
 	id: string;
 	first_name: string;
 	last_name: string;

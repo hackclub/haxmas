@@ -1,13 +1,21 @@
 <script lang="ts">
+	import { createBubbler, stopPropagation } from 'svelte/legacy';
+
+	const bubble = createBubbler();
 	import type { PageData, ActionData } from './$types';
 	import { enhance } from '$app/forms';
+	import { fromAction } from 'svelte/attachments';
 
-	export let data: PageData;
-	export let form: ActionData;
+	interface Props {
+		data: PageData;
+		form: ActionData;
+	}
 
-	let selectedOrder: (typeof data.orders)[0] | null = null;
-	let showTrackingModal = false;
-	let trackingLabel = '';
+	let { data, form }: Props = $props();
+
+	let selectedOrder: (typeof data.orders)[0] | null = $state(null);
+	let showTrackingModal = $state(false);
+	let trackingLabel = $state('');
 
 	function selectOrder(order: (typeof data.orders)[0]) {
 		selectedOrder = order;
@@ -41,26 +49,16 @@
 
 	{#if selectedOrder}
 		<div class="order-detail">
-			<button class="close-btn" on:click={closeDetail}>← Back to Orders</button>
+			<button class="close-btn" onclick={closeDetail}>← Back to Orders</button>
 
 			<div class="detail-card">
 				<h2>Order Details</h2>
 
-				<div class="detail-row">
-					<strong>Item:</strong> {selectedOrder.itemName}
-				</div>
-				<div class="detail-row">
-					<strong>First Name:</strong> {selectedOrder.firstName}
-				</div>
-				<div class="detail-row">
-					<strong>Last Name:</strong> {selectedOrder.lastName}
-				</div>
-				<div class="detail-row">
-					<strong>Email:</strong> {selectedOrder.email}
-				</div>
-				<div class="detail-row">
-					<strong>Phone:</strong> {selectedOrder.phoneNumber}
-				</div>
+				<div class="detail-row"><strong>Item:</strong> {selectedOrder.itemName}</div>
+				<div class="detail-row"><strong>First Name:</strong> {selectedOrder.firstName}</div>
+				<div class="detail-row"><strong>Last Name:</strong> {selectedOrder.lastName}</div>
+				<div class="detail-row"><strong>Email:</strong> {selectedOrder.email}</div>
+				<div class="detail-row"><strong>Phone:</strong> {selectedOrder.phoneNumber}</div>
 				<div class="detail-row">
 					<strong>Address:</strong><br />
 					{selectedOrder.addressLine1}<br />
@@ -71,37 +69,46 @@
 					{selectedOrder.country}
 				</div>
 				{#if selectedOrder.notes}
-					<div class="detail-row">
-						<strong>Notes:</strong> {selectedOrder.notes}
-					</div>
+					<div class="detail-row"><strong>Notes:</strong> {selectedOrder.notes}</div>
 				{/if}
-				<div class="detail-row">
-					<strong>Status:</strong> {selectedOrder.status}
-				</div>
+				<div class="detail-row"><strong>Status:</strong> {selectedOrder.status}</div>
 
 				<div class="action-buttons">
-					<form method="POST" action="?/rejectWithRefund" use:enhance>
+					<form method="POST" action="?/rejectWithRefund" {@attach fromAction(enhance)}>
 						<input type="hidden" name="orderId" value={selectedOrder.id} />
 						<input type="hidden" name="userEmail" value={selectedOrder.email} />
 						<input type="hidden" name="itemId" value={selectedOrder.itemId} />
 						<button type="submit" class="btn reject-refund">Reject & Refund</button>
 					</form>
 
-					<form method="POST" action="?/rejectWithoutRefund" use:enhance>
+					<form method="POST" action="?/rejectWithoutRefund" {@attach fromAction(enhance)}>
 						<input type="hidden" name="orderId" value={selectedOrder.id} />
 						<button type="submit" class="btn reject-no-refund">Reject (No Refund)</button>
 					</form>
 
-					<button class="btn ship" on:click={openTrackingModal}>Mark Shipped</button>
+					<button class="btn ship" onclick={openTrackingModal}>Mark Shipped</button>
 				</div>
 			</div>
 		</div>
 
 		{#if showTrackingModal}
-			<div class="modal-overlay" on:click={closeTrackingModal} on:keydown={(e) => e.key === 'Escape' && closeTrackingModal()} role="button" tabindex="0">
-				<div class="modal" on:click|stopPropagation on:keydown|stopPropagation role="dialog" aria-modal="true" tabindex="0">
+			<div
+				class="modal-overlay"
+				onclick={closeTrackingModal}
+				onkeydown={(e) => e.key === 'Escape' && closeTrackingModal()}
+				role="button"
+				tabindex="0"
+			>
+				<div
+					class="modal"
+					onclick={stopPropagation(bubble('click'))}
+					onkeydown={stopPropagation(bubble('keydown'))}
+					role="dialog"
+					aria-modal="true"
+					tabindex="0"
+				>
 					<h3>Enter Tracking Information</h3>
-					<form method="POST" action="?/markShipped" use:enhance>
+					<form method="POST" action="?/markShipped" {@attach fromAction(enhance)}>
 						<input type="hidden" name="orderId" value={selectedOrder.id} />
 						<input
 							type="text"
@@ -111,7 +118,7 @@
 							required
 						/>
 						<div class="modal-buttons">
-							<button type="button" class="btn cancel" on:click={closeTrackingModal}>Cancel</button>
+							<button type="button" class="btn cancel" onclick={closeTrackingModal}>Cancel</button>
 							<button type="submit" class="btn ship">Submit</button>
 						</div>
 					</form>
@@ -124,7 +131,7 @@
 				<p class="empty-message">No pending orders to review.</p>
 			{:else}
 				{#each data.orders as order}
-					<button class="order-card" on:click={() => selectOrder(order)}>
+					<button class="order-card" onclick={() => selectOrder(order)}>
 						<div class="order-info">
 							<span class="order-item">{order.itemName}</span>
 							<span class="order-customer">{order.firstName} {order.lastName}</span>
@@ -137,7 +144,7 @@
 		</div>
 	{/if}
 
-	<button class="back-btn" on:click={goBack}>← Home</button>
+	<button class="back-btn" onclick={goBack}>← Home</button>
 </div>
 
 <style>
@@ -189,7 +196,9 @@
 		justify-content: space-between;
 		align-items: center;
 		cursor: pointer;
-		transition: background 0.2s, transform 0.2s;
+		transition:
+			background 0.2s,
+			transform 0.2s;
 		text-align: left;
 		font-family: inherit;
 		color: #fff;

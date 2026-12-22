@@ -1,11 +1,16 @@
 <script lang="ts">
 	import type { PageData, ActionData } from './$types';
 	import { enhance } from '$app/forms';
+	import { fromAction } from 'svelte/attachments';
 
-	export let data: PageData;
-	export let form: ActionData;
+	interface Props {
+		data: PageData;
+		form: ActionData;
+	}
 
-	let submitting = false;
+	let { data, form }: Props = $props();
+
+	let submitting = $state(false);
 </script>
 
 <div class="container">
@@ -20,19 +25,21 @@
 			{/if}
 			<p class="item-cost">{data.item.cost}</p>
 			<p class="balance">Your balance: {data.snowflakeCount} Snowflakes</p>
-			<p class="remaining">After purchase: {data.snowflakeCount - data.item.costValue} Snowflakes</p>
+			<p class="remaining">
+				After purchase: {data.snowflakeCount - data.item.costValue} Snowflakes
+			</p>
 		</div>
 
 		<form
 			method="POST"
 			class="order-form"
-			use:enhance={() => {
+			{@attach fromAction(enhance, () => () => {
 				submitting = true;
 				return async ({ update }) => {
 					submitting = false;
 					await update();
 				};
-			}}
+			})}
 		>
 			{#if form?.error}
 				<p class="error">{form.error}</p>
@@ -94,7 +101,11 @@
 
 			<label>
 				<span>Additional Notes</span>
-				<textarea name="notes" rows="3" placeholder="Any special instructions or notes..."></textarea>
+				<textarea
+					name="notes"
+					rows="3"
+					placeholder="Any special instructions or notes..."
+				></textarea>
 			</label>
 
 			<button type="submit" class="submit-btn" disabled={submitting}>
@@ -179,7 +190,8 @@
 		margin: 1rem 0 0.5rem;
 	}
 
-	.balance, .remaining {
+	.balance,
+	.remaining {
 		color: rgba(255, 255, 255, 0.8);
 		margin: 0.25rem 0;
 		font-size: 0.9rem;

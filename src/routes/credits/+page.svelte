@@ -30,7 +30,7 @@
 			url: 'https://github.com/electricxangel',
 			desc: 'Art/Design',
 			pfp: 'https://ca.slack-edge.com/E09V59WQY1E-U081SNW7JUA-a855231b9e3d-512'
-		},
+		}
 	];
 
 	const ambassadors: Person[] = [
@@ -132,13 +132,12 @@
 	}
 </script>
 
-
 <div class="container">
 	<h1>Organizers</h1>
 
 	<div class="orgs-grid four">
 		{#each orgs as org}
-			<button class="org-card" on:click={() => goToPerson(org.url)}>
+			<button class="org-card" onclick={() => goToPerson(org.url)}>
 				<img src={org.pfp} alt={org.username} class="pfp" />
 				<div class="org-info">
 					<h3>{org.username}</h3>
@@ -148,11 +147,11 @@
 		{/each}
 	</div>
 
-    	<h1>Ambassadors</h1>
+	<h1>Ambassadors</h1>
 
 	<div class="orgs-grid">
 		{#each ambassadors as org}
-			<button class="org-card" on:click={() => goToPerson(org.url)}>
+			<button class="org-card" onclick={() => goToPerson(org.url)}>
 				<img src={org.pfp} alt={org.username} class="pfp" />
 				<div class="org-info">
 					<h3>{org.username}</h3>
@@ -162,10 +161,7 @@
 		{/each}
 	</div>
 
-	<footer>
-		Haxmas is proudly 100% teen-organized.
-	</footer>
-
+	<footer>Haxmas is proudly 100% teen-organized.</footer>
 </div>
 
 <style>
@@ -182,11 +178,11 @@
 		padding: 2rem;
 		padding-bottom: 100px;
 		overflow: scroll;
-        background-color: #4285f4;
+		background-color: #4285f4;
 	}
 
 	footer {
-		margin-top:3rem;
+		margin-top: 3rem;
 	}
 
 	h1 {
@@ -252,7 +248,9 @@
 		border-radius: 5px;
 		padding: 1rem 2rem;
 		cursor: pointer;
-		transition: transform 0.2s, background 0.2s;
+		transition:
+			transform 0.2s,
+			background 0.2s;
 		text-align: left;
 		font-family: inherit;
 		display: flex;
@@ -284,7 +282,7 @@
 		color: #fff;
 		margin: 0;
 		font-size: 1.1rem;
-        margin-bottom: 2px;
+		margin-bottom: 2px;
 	}
 
 	.org-card .desc {
@@ -292,7 +290,4 @@
 		margin: 0;
 		font-size: 0.9rem;
 	}
-
-
-
 </style>

@@ -1,43 +1,32 @@
 import { redirect, fail } from '@sveltejs/kit';
-import { AIRTABLE_API_KEY, AIRTABLE_BASE_ID } from '$app/env/private';
+import {
+	airtable,
+	findSnowflakeRecord,
+	listRecords,
+	updateRecord,
+	type AirtableRecord
+} from '#lib/server/airtable.js';
+import type { ShopFields } from '../shop/+page.server.js';
 import type { PageServerLoad, Actions } from './$types';
 
-interface ShopItemRecord {
-	id: string;
-	fields: {
-		'Item Name': string;
-	};
-}
-
-interface ShopOrderRecord {
-	id: string;
-	fields: {
-		'First Name': string;
-		'Last Name': string;
-		Item?: string[];
-		Email: string;
-		'Address Line 1': string;
-		'Address Line 2'?: string;
-		City: string;
-		State: string;
-		Country: string;
-		'Zip Code': string;
-		'Phone Number': string;
-		Notes?: string;
-		Status?: string;
-		'Shipping Information'?: string;
-	};
-}
-
-interface SnowflakeRecord {
-	id: string;
-	fields: {
-		Email?: string;
-		'Snowflake Count'?: number;
-	};
+interface ShopOrderFields {
+	'First Name': string;
+	'Last Name': string;
+	Item?: string[];
+	Email: string;
+	'Address Line 1': string;
+	'Address Line 2'?: string;
+	City: string;
+	State: string;
+	Country: string;
+	'Zip Code': string;
+	'Phone Number': string;
+	Notes?: string;
+	Status?: string;
 }
 
 const COMPLETED_STATUSES = ['Rejected With Refund', 'Rejected Without Refund', 'Shipped'];
+const RECORD_ID = /^rec[A-Za-z0-9]{14}$/;
 
 export const load: PageServerLoad = async ({ locals }) => {
 	if (!locals.user) {
@@ -48,55 +37,50 @@ export const load: PageServerLoad = async ({ locals }) => {
 		throw redirect(302, '/');
 	}
 
-	const [ordersResponse, itemsResponse] = await Promise.all([
-		fetch(`https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/Shop%20Orders`, {
-			headers: {
-				Authorization: `Bearer ${AIRTABLE_API_KEY}`,
-				'Content-Type': 'application/json'
-			}
-		}),
-		fetch(`https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/Shop`, {
-			headers: {
-				Authorization: `Bearer ${AIRTABLE_API_KEY}`,
-				'Content-Type': 'application/json'
-			}
-		})
+	const [orders, items] = await Promise.all([
+		listRecords<ShopOrderFields>('Shop Orders'),
+		listRecords<ShopFields>('Shop')
 	]);
 
-	if (!ordersResponse.ok) {
+	if (!orders) {
 		return { orders: [], error: 'Failed to fetch orders' };
 	}
 
-	const ordersData = await ordersResponse.json();
-	const itemsData = itemsResponse.ok ? await itemsResponse.json() : { records: [] };
+	const itemNames = new Map((items ?? []).map((item) => [item.id, item.fields['Item Name']]));
 
-	const itemsMap = new Map<string, string>();
-	for (const item of itemsData.records as ShopItemRecord[]) {
-		itemsMap.set(item.id, item.fields['Item Name']);
-	}
-
-	const orders = (ordersData.records as ShopOrderRecord[])
-		.filter((order) => !COMPLETED_STATUSES.includes(order.fields.Status ?? ''))
-		.map((order) => ({
-			id: order.id,
-			firstName: order.fields['First Name'],
-			lastName: order.fields['Last Name'],
-			email: order.fields.Email,
-			itemId: order.fields.Item?.[0] ?? null,
-			itemName: order.fields.Item?.[0] ? (itemsMap.get(order.fields.Item[0]) ?? 'Unknown Item') : 'Unknown Item',
-			addressLine1: order.fields['Address Line 1'],
-			addressLine2: order.fields['Address Line 2'] ?? '',
-			city: order.fields.City,
-			state: order.fields.State,
-			country: order.fields.Country,
-			zipCode: order.fields['Zip Code'],
-			phoneNumber: order.fields['Phone Number'],
-			notes: order.fields.Notes ?? '',
-			status: order.fields.Status ?? 'Pending'
-		}));
-
-	return { orders };
+	return {
+		orders: orders
+			.filter((order) => !COMPLETED_STATUSES.includes(order.fields.Status ?? ''))
+			.map((order) => {
+				const itemId = order.fields.Item?.[0] ?? null;
+				return {
+					id: order.id,
+					firstName: order.fields['First Name'],
+					lastName: order.fields['Last Name'],
+					email: order.fields.Email,
+					itemId,
+					itemName: (itemId && itemNames.get(itemId)) ?? 'Unknown Item',
+					addressLine1: order.fields['Address Line 1'],
+					addressLine2: order.fields['Address Line 2'] ?? '',
+					city: order.fields.City,
+					state: order.fields.State,
+					country: order.fields.Country,
+					zipCode: order.fields['Zip Code'],
+					phoneNumber: order.fields['Phone Number'],
+					notes: order.fields.Notes ?? '',
+					status: order.fields.Status ?? 'Pending'
+				};
+			})
+	};
 };
+
+async function setStatus(orderId: string, fields: Record<string, string>) {
+	const response = await updateRecord('Shop Orders', orderId, fields);
+	if (!response.ok) {
+		return fail(500, { error: 'Failed to update order status' });
+	}
+	throw redirect(302, '/admin');
+}
 
 export const actions: Actions = {
 	rejectWithRefund: async ({ request, locals }) => {
@@ -105,89 +89,34 @@ export const actions: Actions = {
 		}
 
 		const formData = await request.formData();
-		const orderId = formData.get('orderId')?.toString();
+		const orderId = formData.get('orderId')?.toString() ?? '';
 		const userEmail = formData.get('userEmail')?.toString();
-		const itemId = formData.get('itemId')?.toString();
+		const itemId = formData.get('itemId')?.toString() ?? '';
 
-		if (!orderId || !userEmail || !itemId) {
+		if (!RECORD_ID.test(orderId) || !userEmail || !RECORD_ID.test(itemId)) {
 			return fail(400, { error: 'Missing required fields' });
 		}
 
-		const itemResponse = await fetch(`https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/Shop/${itemId}`, {
-			headers: {
-				Authorization: `Bearer ${AIRTABLE_API_KEY}`,
-				'Content-Type': 'application/json'
-			}
-		});
-
+		const itemResponse = await airtable(`Shop/${itemId}`);
 		let refundAmount = 0;
 		if (itemResponse.ok) {
-			const item = await itemResponse.json();
-			const costMatch = item.fields?.Cost?.match(/^(\d+)\s+Snowflakes?$/i);
+			const item: AirtableRecord<ShopFields> = await itemResponse.json();
+			const costMatch = item.fields.Cost?.match(/^(\d+)\s+Snowflakes?$/i);
 			if (costMatch) {
 				refundAmount = parseInt(costMatch[1], 10);
 			}
 		}
 
 		if (refundAmount > 0) {
-			const snowflakeResponse = await fetch(
-				`https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/Snowflake%20Count`,
-				{
-					headers: {
-						Authorization: `Bearer ${AIRTABLE_API_KEY}`,
-						'Content-Type': 'application/json'
-					}
-				}
-			);
-
-			if (snowflakeResponse.ok) {
-				const snowflakeData = await snowflakeResponse.json();
-				const userRecord = snowflakeData.records?.find(
-					(r: SnowflakeRecord) => r.fields?.Email?.trim() === userEmail
-				);
-
-				if (userRecord) {
-					const currentBalance = userRecord.fields?.['Snowflake Count'] ?? 0;
-					await fetch(
-						`https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/Snowflake%20Count/${userRecord.id}`,
-						{
-							method: 'PATCH',
-							headers: {
-								Authorization: `Bearer ${AIRTABLE_API_KEY}`,
-								'Content-Type': 'application/json'
-							},
-							body: JSON.stringify({
-								fields: {
-									'Snowflake Count': currentBalance + refundAmount
-								}
-							})
-						}
-					);
-				}
+			const userRecord = await findSnowflakeRecord(userEmail);
+			if (userRecord) {
+				await updateRecord('Snowflake Count', userRecord.id, {
+					'Snowflake Count': (userRecord.fields['Snowflake Count'] ?? 0) + refundAmount
+				});
 			}
 		}
 
-		const updateResponse = await fetch(
-			`https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/Shop%20Orders/${orderId}`,
-			{
-				method: 'PATCH',
-				headers: {
-					Authorization: `Bearer ${AIRTABLE_API_KEY}`,
-					'Content-Type': 'application/json'
-				},
-				body: JSON.stringify({
-					fields: {
-						Status: 'Rejected With Refund'
-					}
-				})
-			}
-		);
-
-		if (!updateResponse.ok) {
-			return fail(500, { error: 'Failed to update order status' });
-		}
-
-		throw redirect(302, '/admin');
+		return setStatus(orderId, { Status: 'Rejected With Refund' });
 	},
 
 	rejectWithoutRefund: async ({ request, locals }) => {
@@ -195,34 +124,12 @@ export const actions: Actions = {
 			return fail(403, { error: 'Unauthorized' });
 		}
 
-		const formData = await request.formData();
-		const orderId = formData.get('orderId')?.toString();
-
-		if (!orderId) {
+		const orderId = (await request.formData()).get('orderId')?.toString() ?? '';
+		if (!RECORD_ID.test(orderId)) {
 			return fail(400, { error: 'Missing order ID' });
 		}
 
-		const updateResponse = await fetch(
-			`https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/Shop%20Orders/${orderId}`,
-			{
-				method: 'PATCH',
-				headers: {
-					Authorization: `Bearer ${AIRTABLE_API_KEY}`,
-					'Content-Type': 'application/json'
-				},
-				body: JSON.stringify({
-					fields: {
-						Status: 'Rejected Without Refund'
-					}
-				})
-			}
-		);
-
-		if (!updateResponse.ok) {
-			return fail(500, { error: 'Failed to update order status' });
-		}
-
-		throw redirect(302, '/admin');
+		return setStatus(orderId, { Status: 'Rejected Without Refund' });
 	},
 
 	markShipped: async ({ request, locals }) => {
@@ -231,34 +138,13 @@ export const actions: Actions = {
 		}
 
 		const formData = await request.formData();
-		const orderId = formData.get('orderId')?.toString();
+		const orderId = formData.get('orderId')?.toString() ?? '';
 		const trackingLabel = formData.get('trackingLabel')?.toString();
 
-		if (!orderId || !trackingLabel) {
+		if (!RECORD_ID.test(orderId) || !trackingLabel) {
 			return fail(400, { error: 'Missing required fields' });
 		}
 
-		const updateResponse = await fetch(
-			`https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/Shop%20Orders/${orderId}`,
-			{
-				method: 'PATCH',
-				headers: {
-					Authorization: `Bearer ${AIRTABLE_API_KEY}`,
-					'Content-Type': 'application/json'
-				},
-				body: JSON.stringify({
-					fields: {
-						Status: 'Shipped',
-						'Shipping Information': trackingLabel
-					}
-				})
-			}
-		);
-
-		if (!updateResponse.ok) {
-			return fail(500, { error: 'Failed to update order status' });
-		}
-
-		throw redirect(302, '/admin');
+		return setStatus(orderId, { Status: 'Shipped', 'Shipping Information': trackingLabel });
 	}
 };

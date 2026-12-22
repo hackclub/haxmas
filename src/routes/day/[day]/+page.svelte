@@ -1,4 +1,5 @@
 <script lang="ts">
+	import DOMPurify from 'dompurify';
 	import { marked } from 'marked';
 	import { markedHighlight } from 'marked-highlight';
 	import hljs from 'highlight.js';
@@ -49,7 +50,7 @@
 		);
 		if (res.ok) {
 			markdownContent = await res.text();
-			htmlContent = await marked(markdownContent);
+			htmlContent = DOMPurify.sanitize(await marked(markdownContent));
 			isClosed = isDayClosed(day);
 		}
 	});
@@ -68,9 +69,7 @@
 		<a href="/" class="back-link">← Back to Home</a>
 
 		{#if isClosed}
-			<div class="closed-banner">
-				Closed - This day is no longer accepting submissions
-			</div>
+			<div class="closed-banner">Closed - This day is no longer accepting submissions</div>
 		{/if}
 
 		<div class="markdown-content">

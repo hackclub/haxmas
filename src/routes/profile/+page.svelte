@@ -1,7 +1,11 @@
 <script lang="ts">
 	import type { PageData } from './$types';
 
-	export let data: PageData;
+	interface Props {
+		data: PageData;
+	}
+
+	let { data }: Props = $props();
 
 	function goBack() {
 		window.location.href = '/';
@@ -54,7 +58,7 @@
 							<div class="project-image placeholder">No Screenshot</div>
 						{/if}
 						<div class="project-info">
-							<span class="status" class:approved={project.status === 'Approved'}>
+							<span class={['status', { approved: project.status === 'Approved' }]}>
 								{project.status}
 							</span>
 							<div class="project-links">
@@ -72,7 +76,7 @@
 		{/if}
 	</section>
 
-	<button class="back-btn" on:click={goBack}>← Back</button>
+	<button class="back-btn" onclick={goBack}>← Back</button>
 </div>
 
 <style>

@@ -33,7 +33,3 @@ export async function getSessionUser(sessionId: string): Promise<User | null> {
 export async function deleteSession(sessionId: string): Promise<void> {
 	await db<Session>('sessions').where('id', sessionId).del();
 }
-
-export async function cleanupExpiredSessions(): Promise<void> {
-	await db<Session>('sessions').where('expires_at', '<', new Date()).del();
-}

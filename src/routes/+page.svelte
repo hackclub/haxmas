@@ -130,17 +130,17 @@
 				day={day.day}
 				boxColor={day.boxColor}
 				ribbonColor={day.ribbonColor}
-				on:click={() => goToDay(day.url)}
+				onclick={() => goToDay(day.url)}
 			/>
 		{/each}
 	</div>
 
 	<div class="button-container">
-		<Button on:click={goToDays}>Submit</Button>
-		<Button on:click={shop}>Shop</Button>
-		<Button on:click={faq}>FAQ</Button>
-		<Button on:click={credits}>Credits</Button>
-		<Button on:click={profile}>Profile</Button>
+		<Button onclick={goToDays}>Submit</Button>
+		<Button onclick={shop}>Shop</Button>
+		<Button onclick={faq}>FAQ</Button>
+		<Button onclick={credits}>Credits</Button>
+		<Button onclick={profile}>Profile</Button>
 		<Button href="/auth/logout">Log Out</Button>
 	</div>
 </div>

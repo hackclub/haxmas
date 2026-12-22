@@ -58,9 +58,8 @@
 		<div class="faq-item">
 			<h3>Is Haxmas free?</h3>
 			<p>
-				Yes! Haxmas is a Hack Club program and completely free to participate. Find out more at <a
-					href="https://hackclub.com">hackclub.com</a
-				>.
+				Yes! Haxmas is a Hack Club program and completely free to participate. Find out more at
+				<a href="https://hackclub.com">hackclub.com</a>.
 			</p>
 		</div>
 	</div>

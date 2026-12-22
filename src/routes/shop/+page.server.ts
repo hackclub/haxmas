@@ -1,38 +1,12 @@
 import { redirect } from '@sveltejs/kit';
-import { AIRTABLE_API_KEY, AIRTABLE_BASE_ID, buildFilterFormula } from '#lib/server/airtable.js';
+import { findSnowflakeRecord, listRecords } from '#lib/server/airtable.js';
 import type { PageServerLoad } from './$types';
 
-interface AirtableAttachment {
-	id: string;
-	url: string;
-	filename: string;
-	type: string;
-	thumbnails?: {
-		small: { url: string };
-		large: { url: string };
-	};
-}
-
-interface ShopItem {
-	id: string;
-	name: string;
-	cost: string;
-	image: string | null;
-	order: number;
-}
-
-interface AirtableRecord {
-	id: string;
-	fields: {
-		'Item Name': string;
-		Cost: string;
-		Image?: AirtableAttachment[];
-		Order?: number;
-	};
-}
-
-interface AirtableResponse {
-	records: AirtableRecord[];
+export interface ShopFields {
+	'Item Name': string;
+	Cost: string;
+	Image?: { url: string }[];
+	Order?: number;
 }
 
 export const load: PageServerLoad = async ({ locals }) => {
@@ -40,34 +14,12 @@ export const load: PageServerLoad = async ({ locals }) => {
 		throw redirect(302, '/landing');
 	}
 
-	const filterFormula = buildFilterFormula('Email', locals.user.email);
-
-	const [shopResponse, snowflakeResponse] = await Promise.all([
-		fetch(`https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/Shop`, {
-			headers: {
-				Authorization: `Bearer ${AIRTABLE_API_KEY}`,
-				'Content-Type': 'application/json'
-			}
-		}),
-		fetch(
-			`https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/Snowflake%20Count?filterByFormula=${filterFormula}`,
-			{
-				headers: {
-					Authorization: `Bearer ${AIRTABLE_API_KEY}`,
-					'Content-Type': 'application/json'
-				}
-			}
-		)
+	const [records, snowflakeRecord] = await Promise.all([
+		listRecords<ShopFields>('Shop'),
+		findSnowflakeRecord(locals.user.email)
 	]);
 
-	if (!shopResponse.ok) {
-		console.error('Airtable shop fetch failed:', shopResponse.statusText);
-		return { items: [], snowflakeCount: 0 };
-	}
-
-	const data: AirtableResponse = await shopResponse.json();
-
-	const items: ShopItem[] = data.records
+	const items = (records ?? [])
 		.map((record) => ({
 			id: record.id,
 			name: record.fields['Item Name'],
@@ -77,12 +29,5 @@ export const load: PageServerLoad = async ({ locals }) => {
 		}))
 		.sort((a, b) => a.order - b.order);
 
-	let snowflakeCount = 0;
-	if (snowflakeResponse.ok) {
-		const snowflakeData = await snowflakeResponse.json();
-		const userRecord = snowflakeData.records?.[0];
-		snowflakeCount = userRecord?.fields?.['Snowflake Count'] ?? 0;
-	}
-
-	return { items, snowflakeCount };
+	return { items, snowflakeCount: snowflakeRecord?.fields['Snowflake Count'] ?? 0 };
 };

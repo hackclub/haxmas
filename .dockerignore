@@ -1,0 +1,10 @@
+Dockerfile
+.dockerignore
+.git
+.github
+.svelte-kit
+build
+node_modules
+**/.env*
+*.md
+.DS_Store
