@@ -12,5 +12,5 @@
 			"language": "svelte"
 		}
 	],
-	"ignorePatterns": ["bun.lock", "/static/"]
+	"ignorePatterns": ["bun.lock", "/static/", "/src/content/"]
 }
